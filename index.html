@@ -152,7 +152,7 @@
 <!-- PROFILE -->
 <div class="view" id="v-profile" hidden>
 <div class="cols"><div>
-<section class="card acct"><div class="av" id="avatar">?</div><div><h2 id="pfName">Your profile</h2><div class="mute" id="pfAcct"></div><button class="pri sm" id="googleBtn" style="margin-top:8px" hidden>Sign in with Google</button></div></section>
+<section class="card acct"><div class="av" id="avatar">?</div><div style="min-width:0;flex:1"><h2 id="pfName">Your profile</h2><div class="mute" id="pfAcct"></div><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="pri sm" id="googleBtn" hidden>Link to my PC</button><button class="sm" id="pairBtn" hidden>Link a phone</button></div><div id="linkBox" hidden style="margin-top:10px"><div id="linkAddrWrap"><label for="linkAddr">PC address</label><input id="linkAddr" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="http://192.168.1.20:5277"></div><label for="linkCode">Code shown on the PC</label><input id="linkCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123 456"><div class="row" style="margin-top:8px"><button class="pri sm" id="linkGo">Link</button></div></div><div id="pairBox" class="mute" hidden style="margin-top:10px"></div></div></section>
 <section class="card"><h2>Profile</h2>
 <label for="pf-name">Name</label><input id="pf-name" autocomplete="given-name">
 <div class="fgrid"><div><label for="pf-sex">Sex</label><select id="pf-sex"><option value="">Choose</option><option value="f">Female</option><option value="m">Male</option></select></div><div><label for="pf-age">Birth date</label><input id="pf-age" type="date"></div>

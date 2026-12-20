@@ -1,5 +1,5 @@
 import { loadAll, persistPath, importAll, exportAll, keepData } from "./store.js";
-import { initCloud, cloudSave, onUser, onRemote, signIn, signOut, cloudEnabled, currentUser } from "./cloud.js";
+import { initCloud, cloudSave, onUser, onRemote, signOut, cloudEnabled, currentUser, linkState, linkWithCode, startPairing } from "./pcsync.js";
 import { MEAS, household } from "./ai/measures.js";
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -422,10 +422,11 @@ function addPhoto(id,data){photos[id]=data;persistPath("photos/"+id,data).catch(
 function removePhoto(id){delete photos[id];persistPath("photos/"+id,null).catch(()=>status("The photo was not deleted. Try again."));renderPhotos()}
 function renderProfile(){
  const nm=(profile.name||"").trim();$("avatar").textContent=initials(nm)||"?";$("pfName").textContent=nm||"Your profile";
- const u=currentUser(),gb=$("googleBtn");gb.hidden=!cloudEnabled();gb.textContent=u?"Sign out":"Sign in with Google";
- $("pfAcct").textContent=!cloudEnabled()?"Saved on this device only.":u?"Signed in as "+(u.email||u.displayName)+". Syncing to your phone and PC.":"Saved on this device. Sign in with Google to sync between your phone and PC.";
+ const u=currentUser(),ls=linkState(),gb=$("googleBtn");gb.hidden=!cloudEnabled();gb.textContent=u?"Unlink from my PC":"Link to my PC";
+ $("pairBtn").hidden=!(u&&ls.onPc);$("linkAddrWrap").hidden=ls.served;if(!u)$("pairBox").hidden=true;
+ $("pfAcct").textContent=u?"Linked to your PC database ("+ls.address+"). Changes sync on their own.":ls.served?"Saved on this device. Type the code shown on your PC to link this phone.":"Saved on this device only. Link it to your PC to keep a copy in its database and see it on both.";
  for(const [id,key,def] of [["pf-name","name",""],["pf-sex","sex",""],["pf-age","birth",""],["pf-h","heightCm",170],["pf-goal","goal",""],["pf-eng","engagement",""],["pf-act","activity","light"],["pf-win","win","auto"]])if(document.activeElement!==$(id))$(id).value=profile[key]??def;
- $("aboutTxt").textContent="Fit Me Up runs fully on your device and needs no Claude account. Your plan, meals, measurements and photos are stored in this browser. Download a backup from time to time; Google sign-in and sync between phone and PC come in the next update.";
+ $("aboutTxt").textContent="Fit Me Up runs fully on your device and needs no Claude account. Your plan, meals, measurements and photos are stored in this browser. Download a backup from time to time. Link the app to your own PC to keep a second copy in its database.";
 }
 let obSkipped=false,obFilled=false;
 function checkOnboard(){const show=ready&&!(profile.name||"").trim()&&!obSkipped;$("onboard").hidden=!show;if(show&&!obFilled){obFilled=true;$("ob-h").value=profile.heightCm||170;$("ob-w").value=nowWeight();$("ob-orth").checked=orthodox();$("ob-act").value=profile.activity||"light";if(profile.engagement)$("ob-eng").value=profile.engagement;if(profile.goal)$("ob-goal").value=profile.goal;if(profile.sex)$("ob-sex").value=profile.sex;if(profile.birth)$("ob-age").value=profile.birth}
@@ -678,7 +679,9 @@ $("aiReview").onclick=()=>{const out=$("aiReviewOut"),T=target(),P=PROTEIN(),G=w
  out.textContent=["- Went well: "+(good[0]||"You started, and that is the hardest part."),"- Fix first: "+(fix[0]||"Nothing big. Keep the same routine next week."),"- Next week: "+(fix[1]||"Prepare tomorrow's lunch the night before so you never eat out of hunger."),"- "+QUOTES[(n+logged)%QUOTES.length][0]].join("\n")};
 
 let cloudStarted=false;
-$("googleBtn").onclick=async()=>{try{if(currentUser()){await signOut();status("Signed out. Your data stays on this device.")}else await signIn()}catch(e){status(e&&e.code==="auth/popup-closed-by-user"?"Sign-in was closed.":"Sign-in didn't work. Check your connection and try again.")}};
+$("googleBtn").onclick=async()=>{if(currentUser()){await signOut();status("Unlinked. Your data stays on this device.");renderProfile();return}$("linkBox").hidden=!$("linkBox").hidden};
+$("linkGo").onclick=async()=>{const b=$("linkGo");b.disabled=true;try{await linkWithCode({base:$("linkAddr").value,code:$("linkCode").value});$("linkBox").hidden=true;$("linkCode").value="";status("Linked. Your data now syncs.")}catch(e){status(e&&e.message||"Could not link.")}b.disabled=false;renderProfile()};
+$("pairBtn").onclick=async()=>{try{const p=await startPairing(),c=p.code.slice(0,3)+" "+p.code.slice(3),box=$("pairBox");box.hidden=false;box.style.whiteSpace="pre-line";box.textContent="Code "+c+" (works once, valid "+Math.round(p.expiresInSeconds/60)+" minutes)\nOn your phone, on the same Wi-Fi, open:\n"+((p.urls||[]).join("\n")||"(no home network address found)")+"\nThen go to Profile, tap Link to my PC and type the code."}catch(e){status(e&&e.message||"Could not make a code.")}};
 async function boot(){
  try{
   keepData();
@@ -690,7 +693,7 @@ async function boot(){
     if(path==="app/profile"){if(at(d)>at(profile)){profile={...BASE,...d};persistPath(path,profile)}}
     else{const k=path.slice(5),cur=days[k];if(at(d)>at(cur)){const meals={...(d.meals||{})};for(const id in meals){const lt=cur&&cur.meals&&cur.meals[id]&&cur.meals[id].thumb;if(lt)meals[id]={...meals[id],thumb:lt}}days[k]={...d,meals};persistPath(path,days[k])}}
     render()});
-   onUser(u=>{renderProfile();if(u)status("Signed in. Your data now syncs.")});
+   onUser(()=>renderProfile());
    initCloud(()=>({profile,days})).catch(e=>console.error(e))}
  }catch(e){console.error(e);status("Could not open the storage on this device. Check that private browsing is off.")}
 }
