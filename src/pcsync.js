@@ -74,7 +74,7 @@ function adopt(auth, base) {
 
 async function detectServed() {
   try {
-    const res = await fetch(new URL("health", location.href), { cache: "no-store" });
+    const res = await fetch(location.origin + "/health", { cache: "no-store" });
     if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) return false;
     return (await res.json()).status === "ok";
   } catch { return false; }
