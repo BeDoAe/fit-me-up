@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c3d73">
+<meta name="description" content="Fit Me Up: track meals, weight, body measures, workouts and Coptic fasting days.">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fit Me Up">
+<title>Fit Me Up</title>
+  <script type="module" crossorigin src="./assets/index-FZJz_1H0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-VrRInt-q.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body>
+<nav aria-label="Main">
+<div class="brand"><span class="logo">FU</span>Fit Me Up</div>
+<a href="#today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><span>Today</span></a>
+<a href="#food"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 7.5H17"/></svg></i><span>Food</span></a>
+<a href="#fasting"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 12.5v6M9.5 14.5h5"/></svg></i><span>Fasting</span></a>
+<a href="#gym"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></i><span>Gym</span></a>
+<a href="#progress"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M20 16V5"/></svg></i><span>Progress</span></a>
+<a href="#profile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span>Profile</span></a>
+</nav>
+
+<main>
+<header id="appbar"><a class="av" id="avSmall" href="#profile" aria-label="Open your profile">?</a><div class="ttl"><b id="appTitle">Today</b><span id="appDate"></span></div><button class="icon" id="modeBtn" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></header>
+<div id="status" role="status">Loading your plan…</div>
+
+<!-- TODAY -->
+<div class="view" id="v-today" style="padding-bottom:64px">
+<section class="hero"><div class="hello" id="hello">Hello</div><h1 id="countdown">Getting fit for your engagement</h1><blockquote><p id="quote"></p><cite id="quoteSrc"></cite></blockquote><span class="tag" id="heroFast" hidden></span></section>
+<div class="cols"><div>
+<section class="card"><div class="calrow"><div class="ringbox"><div id="ring"></div><div class="ringtxt"><b id="left">–</b><span id="leftLbl">cal left</span></div></div><div class="macros" id="macros"></div></div><div class="mute" id="eatenLine" style="margin-top:10px"></div></section>
+<section class="card"><div class="row sb"><h2>Eaten today</h2><a href="#food" data-goseg="food:add">Add a meal</a></div><ul id="mealList"></ul></section>
+<section class="card" id="verdictCard"><h2>Is this good for my diet?</h2><div id="verdictHead" style="font-weight:800;margin-top:6px"></div><p id="verdictBody" class="mute" style="margin:6px 0 0"></p><p class="mute" style="font-size:12px;margin:8px 0 0">A simple guide from your own targets. It is not medical advice.</p></section>
+<section class="card"><div class="row sb"><h2>Today's menu</h2><a href="#food" data-goseg="food:menu">Full week</a></div><div class="mute" id="todayMenuNote"></div><div id="todayMenu"></div></section>
+</div><div>
+<section class="card wk" id="wkCard"><div class="row sb"><h2 id="wkTitle">Today's training</h2><span class="pill" id="wkPill">Not yet</span></div><div class="mute" id="wkMeta" style="margin:4px 0 10px"></div>
+<div class="row"><a href="#gym" data-goseg="gym:workout"><button class="pri" tabindex="-1">Open workout</button></a><button class="w" id="wkToggle">Mark as done</button></div></section>
+<section class="card"><div class="row sb"><h2 id="fastTitle">Eating window</h2><a href="#fasting">Change</a></div><div class="bar"><i id="winBar"></i></div><div class="mute" id="fastSub" style="margin-top:6px"></div><p id="nudge" style="font-weight:700"></p></section>
+<section class="card"><h2>Water</h2><div class="cups" id="cups"></div><div class="mute" id="waterNote" style="margin-top:6px"></div></section>
+<section class="card"><div class="row sb"><h2>Body</h2><a href="#progress" data-goseg="progress:body">All measures</a></div><div class="snap"><div><b id="snapW">–</b><span>weight</span></div><div><b id="snapL">–</b><span>lost</span></div><div><b id="snapB">–</b><span>BMI</span></div></div></section>
+</div></div>
+</div>
+
+<!-- FOOD -->
+<div class="view" id="v-food" hidden>
+<div class="seg" data-view="food" role="group" aria-label="Food sections"><button data-s="add">Add meal</button><button data-s="menu">Week menu</button><button data-s="snacks">Snacks and fruit</button></div>
+<div class="cols" data-seg="food:add"><div>
+<section class="card"><h2>Check a meal</h2><div class="mute">Take a photo of your plate and the app recognises the food on your device. Or type it, for example "2 eggs, half a loaf, salad". The first photo loads the food model (about 22 MB, once).</div>
+<label class="drop" for="photo"><span id="dropTxt">Take or choose a photo</span><img id="preview" alt="Your meal photo" hidden></label><input type="file" id="photo" accept="image/*" class="sr">
+<label for="desc">Description (optional)</label><textarea id="desc" rows="2" placeholder="Or describe the meal"></textarea>
+<label for="slot">Meal</label><select id="slot"><option>Meal 1</option><option>Meal 2</option><option>Meal 3</option><option>Snack</option></select>
+<div class="mute" id="aiFastHint" style="margin-top:8px"></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="estimate">Check meal</button></div>
+<div id="aiOut" style="margin-top:10px"></div>
+<div class="mute" style="margin-top:8px">You get calories, protein, carbs and fat for each food, and a check against today's fast. Nothing leaves your phone. A small copy of the photo is saved with the meal, on this device only.</div></section>
+</div><div>
+<section class="card"><h2>Add by hand</h2>
+<label for="quick">Common foods</label><select id="quick"></select>
+<label for="fname">Food</label><input id="fname">
+<div class="fgrid"><div><label for="fkcal">Calories</label><input id="fkcal" type="number" inputmode="numeric" min="0"></div><div><label for="fprot">Protein (g)</label><input id="fprot" type="number" inputmode="numeric" min="0"></div><div><label for="fcarb">Carbs (g)</label><input id="fcarb" type="number" inputmode="numeric" min="0"></div><div><label for="ffat">Fat (g)</label><input id="ffat" type="number" inputmode="numeric" min="0"></div></div>
+<label for="mslot">Meal</label><select id="mslot"><option>Meal 1</option><option>Meal 2</option><option>Meal 3</option><option>Snack</option></select>
+<div class="row" style="margin-top:12px"><button class="pri w" id="add">Add to today</button></div></section>
+</div></div>
+<div data-seg="food:menu" class="grid" style="display:grid;gap:12px">
+<section class="card"><div class="row sb"><h2 id="menuTitle">This week's menu</h2><span class="tag" id="menuTag"></span></div><div class="days" id="dayPick" role="group" aria-label="Choose day" style="margin-top:10px"></div>
+<div class="mute" id="menuNote" style="margin-top:10px"></div><div id="menu"></div>
+<div class="mute" style="margin-top:8px">Menus switch on their own with the church calendar: regular, plant-based with fish, plant-based without fish, and strict days. Pictures are food symbols.</div></section>
+</div>
+<div class="cols" data-seg="food:snacks"><div>
+<section class="card"><h2>Fruit with your meals</h2><div class="mute">1 piece with each main meal, 2–3 a day. Whole fruit, not juice. Winter fruit in Egypt:</div><ul id="fruits"></ul></section>
+</div><div>
+<section class="card"><h2>Snacks (تسالي)</h2><div class="mute">One portion a day, inside your eating window. Pour it into a small cup; never eat from the big bag. All of these are fine on fasting days.</div><ul id="snacks"></ul>
+<p class="avoid"><b>Limit: </b>salted or sugar-coated nuts, chips (a small bag is about 160 cal with no protein), sweets like basbousa and konafa, and soft drinks.</p></section>
+</div></div>
+</div>
+
+<!-- FASTING -->
+<div class="view" id="v-fasting" hidden>
+<div class="cols"><div>
+<section class="card"><div class="row sb"><h2 id="fnName">Today</h2><span class="tag" id="fnTag"></span></div><div class="mute" id="fnDate"></div>
+<div class="rules"><div><b>Eat</b><p id="fnAllow"></p></div><div><b>Avoid</b><p id="fnAvoid"></p></div></div><p class="mute" id="fnNote"></p>
+<label class="chk"><input type="checkbox" id="orth" class="w"> I keep the Coptic Orthodox fasts</label></section>
+<section class="card"><h2>When to eat</h2><div class="mute">Choose an eating window. The green one is my pick for you.</div><div id="wins"></div></section>
+<section class="card"><h2>Fasting and weight loss</h2><ul class="bul">
+<li>Get protein every meal: termis, lentils, foul, chickpeas, hummus, tahini, and fish on days it is allowed.</li>
+<li>Bread and oil add up fast on fasting days. Keep to 1 loaf per meal and measure oil with a spoon.</li>
+<li>Taameya is fried: 2–3 pieces, not a sandwich full.</li>
+<li>On strict days, train lightly or rest, and drink water once your fast ends.</li></ul>
+<p class="mute">Dates follow the Coptic calendar. Follow your priest's guidance where it differs. People who are ill, pregnant or nursing are usually excused from strict fasting.</p></section>
+</div><div>
+<section class="card"><div class="row sb"><h2 id="monTitle">Month</h2><div class="row"><button class="mbtn" id="monPrev" aria-label="Previous month">‹</button><button class="mbtn" id="monNext" aria-label="Next month">›</button></div></div>
+<div class="fc" id="fcHead"></div><div class="fc" id="fcGrid"></div>
+<div class="legend"><span><i class="dot" style="background:var(--veg)"></i>No fish</span><span><i class="dot" style="background:var(--fish)"></i>Fish allowed</span><span><i class="dot" style="background:var(--bad)"></i>Strict</span><span><i class="dot" style="background:var(--gold)"></i>Feast</span></div>
+<p class="mute" id="fcInfo"></p></section>
+<section class="card"><h2>Fasts in the next 12 months</h2><ul id="fastList"></ul></section>
+</div></div>
+</div>
+
+<!-- GYM -->
+<div class="view" id="v-gym" hidden>
+<div class="seg" data-view="gym" role="group" aria-label="Gym sections"><button data-s="workout">Workout</button><button data-s="calendar">Calendar</button></div>
+<div class="cols" data-seg="gym:workout"><div>
+<section class="card"><div class="mute" style="margin-bottom:6px">Where are you training today?</div><div class="tabs" id="placeTabs" role="group" aria-label="Where are you training" style="flex-wrap:wrap;overflow:visible"></div><div class="tabs" id="sesTabs" role="group" aria-label="Choose session" style="margin-top:8px"></div>
+<h2 id="sesName" style="margin-top:12px">Gym A</h2><div class="mute" id="sesMeta"></div>
+<div class="bar"><i id="sesBar"></i></div><div class="mute" id="sesProg" style="margin-top:4px"></div>
+<div class="row" style="margin-top:10px"><button class="w" id="startW">Start workout timer</button><button class="pri w" id="finishW">Finish workout</button></div></section>
+<section class="card"><h3>Safety</h3><div class="mute" style="margin-top:6px">Stop and get medical help for chest pain, fainting or unusual breathlessness. Sharp joint pain means stop that exercise. For the first 2 weeks, finish every set feeling you could do 3 more reps. Ask a gym coach to check your form on the first day.</div></section>
+</div><div id="exList"></div></div>
+<div class="cols" data-seg="gym:calendar"><div>
+<section class="card"><h2>Did I work out?</h2><div class="mute" id="calSum"></div><div class="cal" id="calHead" style="margin-top:10px"></div><div class="cal" id="cal" style="margin-top:5px"></div>
+<div class="mute" style="margin-top:8px">Green is done, red outline is missed. Tap a past day to switch it between done and not done.</div></section>
+</div><div>
+<section class="card"><h2>My weekly schedule</h2><div class="mute">Pick what you do each day. 3 gym days and 1 track day, with rest days between gym days, works best.</div><ul class="sched" id="sched"></ul></section>
+</div></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="view" id="v-progress" hidden>
+<div class="seg" data-view="progress" role="group" aria-label="Progress sections"><button data-s="body">Body measures</button><button data-s="burn">Fat burn</button><button data-s="photos">Photos</button></div>
+<div data-seg="progress:body" style="display:grid;gap:12px">
+<section class="card"><h2>Your measures</h2><div class="mute" id="mNote">Worked out from your latest weight and tape measurements. These are estimates, not a medical test.</div><div class="mgrid" id="mgrid"></div></section>
+<div class="cols"><div>
+<section class="card"><h2>Add measurements</h2><div class="mute">Weigh in once a week, Saturday morning, before eating. Measure with a soft tape every 2 weeks.</div>
+<div class="fgrid"><div><label for="b-weight">Weight (kg)</label><input id="b-weight" type="number" step="0.1" inputmode="decimal"></div><div><label for="b-waist">Waist (cm)</label><input id="b-waist" type="number" step="0.5" inputmode="decimal"></div><div><label for="b-neck">Neck (cm)</label><input id="b-neck" type="number" step="0.5" inputmode="decimal"></div><div><label for="b-hip">Hips (cm)</label><input id="b-hip" type="number" step="0.5" inputmode="decimal"></div><div><label for="b-chest">Chest (cm)</label><input id="b-chest" type="number" step="0.5" inputmode="decimal"></div><div><label for="b-arm">Upper arm (cm)</label><input id="b-arm" type="number" step="0.5" inputmode="decimal"></div><div><label for="b-thigh">Thigh (cm)</label><input id="b-thigh" type="number" step="0.5" inputmode="decimal"></div></div>
+<div class="row" style="margin-top:12px"><button class="pri w" id="saveB">Save measurements</button></div>
+<details><summary>How to measure</summary><ul class="bul"><li><b>Waist:</b> at your belly button, relaxed, after breathing out.</li><li><b>Neck:</b> just below the Adam's apple, tape level.</li><li><b>Hips:</b> around the widest part of your bottom.</li><li><b>Chest, arm, thigh:</b> the widest part, same spot every time.</li><li>Tape snug on the skin but not pressing in.</li></ul></details></section>
+<section class="card"><h2>Measurement history</h2><ul id="bodyHist"></ul></section>
+</div><div>
+<section class="card"><h2>Weight: you vs expected</h2><div class="mute">Expected loss is about 0.75 kg a week from 20 December. A weigh-in more than 0.5 kg above the line is marked behind.</div><div id="chart"></div><div class="legend"><span><i class="dot" style="background:var(--good)"></i>Your weigh-ins</span><span>- - Expected</span></div><ul id="miles"></ul></section>
+<section class="card"><h2>Waist</h2><div id="waistChart"></div></section>
+<section class="card"><h2>Body fat (estimate)</h2><div id="bfChart"></div></section>
+</div></div></div>
+<div data-seg="progress:burn" style="display:grid;gap:12px">
+<section class="card"><h2>Fat burning since 20 December</h2><div class="mute">Estimated from what you log and the workouts you finish. A day counts as <b>worked</b> when food is logged, you stay within 150 calories of your target, and any planned workout is done. Otherwise it is marked <b>failed</b>, and tomorrow is a new chance.</div>
+<div class="tiles"><div class="tile"><b id="tWorked">0</b><span>days worked</span></div><div class="tile"><b id="tFailed">0</b><span>days failed</span></div><div class="tile"><b id="tBurn">0 kg</b><span>fat burned (estimate)</span></div><div class="tile"><b id="tExp">0 kg</b><span>expected by now</span></div></div></section>
+<div class="cols"><div>
+<section class="card"><h3>Burned: you vs expected</h3><div id="cumChart"></div><div class="legend"><span><i class="dot" style="background:var(--good)"></i>You</span><span>- - Expected</span></div></section>
+<section class="card"><h3>Each day</h3><div class="mute">Bar = calories burned beyond what you ate. Dash = expected for that day.</div><div id="dayChart"></div><div class="legend"><span><i class="dot" style="background:var(--good)"></i>Worked</span><span><i class="dot" style="background:var(--bad)"></i>Failed</span><span><i class="dot" style="background:var(--gold)"></i>Today</span></div><ul id="dayList" style="margin-top:6px"></ul></section>
+</div><div>
+<section class="card"><h2>Coach: weekly review</h2><div class="mute">Looks at your last 7 days (food, protein, training, water) and gives you 4 short points.</div><div class="row" style="margin-top:12px"><button class="pri w" id="aiReview">Review my week</button></div><div id="aiReviewOut"></div></section>
+</div></div></div>
+<div class="cols" data-seg="progress:photos"><div>
+<section class="card"><h2>Add a progress photo</h2><div class="mute">Same place, same light, same clothes, every 2 weeks. Photos are private to you.</div>
+<label for="pkind">Pose</label><select id="pkind"><option value="front">Front</option><option value="side">Side</option><option value="back">Back</option></select>
+<label class="drop" for="pfile"><span>Choose a photo</span></label><input type="file" id="pfile" accept="image/*" class="sr"><div class="mute" id="pmsg"></div></section>
+<section class="card"><h2>Compare</h2><div class="cmp" id="cmp"></div></section>
+</div><div><section class="card"><h2>All photos</h2><div class="gal" id="gal" style="margin-top:10px"></div></section></div></div>
+</div>
+
+<!-- PROFILE -->
+<div class="view" id="v-profile" hidden>
+<div class="cols"><div>
+<section class="card acct"><div class="av" id="avatar">?</div><div><h2 id="pfName">Your profile</h2><div class="mute" id="pfAcct"></div><button class="pri sm" id="googleBtn" style="margin-top:8px" hidden>Sign in with Google</button></div></section>
+<section class="card"><h2>Profile</h2>
+<label for="pf-name">Name</label><input id="pf-name" autocomplete="given-name">
+<div class="fgrid"><div><label for="pf-sex">Sex</label><select id="pf-sex"><option value="">Choose</option><option value="f">Female</option><option value="m">Male</option></select></div><div><label for="pf-age">Birth date</label><input id="pf-age" type="date"></div>
+<div><label for="pf-h">Height (cm)</label><input id="pf-h" type="number" inputmode="numeric"></div><div><label for="pf-goal">Goal weight (kg)</label><input id="pf-goal" type="number" inputmode="decimal"></div>
+<div><label for="pf-eng">Engagement date</label><input id="pf-eng" type="date"></div><div><label for="pf-act">Daily activity</label><select id="pf-act"><option value="sedentary">Low movement</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="active">Active</option></select></div></div>
+<label for="pf-win">Eating window</label><select id="pf-win"><option value="auto">12 pm to 8 pm (16:8), recommended</option><option value="8-20">8 am to 8 pm (12:12)</option><option value="10-20">10 am to 8 pm (14:10)</option><option value="13-21">1 pm to 9 pm (16:8, late gym)</option><option value="14-20">2 pm to 8 pm (18:6)</option></select>
+<div class="row" style="margin-top:12px"><button class="pri w" id="saveP">Save profile</button></div></section>
+</div><div>
+<section class="card"><h2>Appearance</h2><div class="seg" id="modeSeg" style="margin-top:10px" role="group" aria-label="Color mode"><button data-m="system">System</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div></section>
+<section class="card"><h2>Your food rules</h2><ul>
+<li class="item"><div>Protein in all 3 meals: eggs, chicken, fish, tuna, areesh, yogurt, foul, lentils, termis.</div></li>
+<li class="item"><div>Half the plate is vegetables or salad.</div></li>
+<li class="item"><div>1 baladi loaf per meal at most, and 2 a day while you are losing.</div></li>
+<li class="item"><div>Measure oil with a spoon. 1 tablespoon is about 120 calories.</div></li>
+<li class="item"><div>Water, tea or coffee without sugar. No soft drinks or juice.</div></li>
+<li class="item"><div>One heavy meal is not failure. Make the next one normal and never starve to repay it.</div></li></ul></section>
+<section class="card"><h2>Check with a doctor first</h2><div class="mute">Do not fast without medical advice if you are pregnant or breastfeeding, have diabetes or take medicine for blood sugar or blood pressure, or have had an eating disorder. A check of blood pressure, blood sugar and thyroid is a smart start. All numbers here are estimates.</div></section>
+<section class="card"><h2>Backup</h2><div class="mute">Your data lives on this device. Download a backup file now and then, and restore it on another phone or after clearing the browser.</div><div class="row" style="margin-top:12px"><button class="w" id="exportBtn">Download backup</button><label class="drop" for="importFile" style="margin:0;padding:10px 16px;border-width:1px">Restore a backup</label><input type="file" id="importFile" accept="application/json,.json" class="sr"></div></section>
+<section class="card"><h2>About this app</h2><div class="mute" id="aboutTxt"></div></section>
+</div></div>
+</div>
+</main>
+
+<a class="fab" id="fab" href="#food" data-goseg="food:add">+ Add meal</a>
+<div id="timer" hidden role="timer"><span id="timerText"></span><button id="timerStop">Stop rest</button></div>
+
+<div id="onboard" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="obTitle"><div class="sheetin">
+<span class="logo">FU</span><h1 id="obTitle">Welcome to your fit plan</h1><div class="mute" id="obAcct"></div>
+<div class="card" style="margin-top:16px">
+<label for="ob-name">Your name</label><input id="ob-name" autocomplete="given-name">
+<div class="fgrid"><div><label for="ob-sex">Sex</label><select id="ob-sex"><option value="">Choose</option><option value="f">Female</option><option value="m">Male</option></select></div><div><label for="ob-age">Birth date</label><input id="ob-age" type="date"></div>
+<div><label for="ob-h">Height (cm)</label><input id="ob-h" type="number" inputmode="numeric"></div><div><label for="ob-w">Weight now (kg)</label><input id="ob-w" type="number" step="0.1" inputmode="decimal"></div>
+<div><label for="ob-goal">Goal weight (kg)</label><input id="ob-goal" type="number" inputmode="decimal"></div><div><label for="ob-eng">Engagement date</label><input id="ob-eng" type="date"></div></div>
+<label for="ob-act">Daily activity</label><select id="ob-act"><option value="sedentary">Low movement</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="active">Active</option></select>
+<label class="chk"><input type="checkbox" id="ob-orth" checked> I keep the Coptic Orthodox fasts</label>
+<p class="mute" id="obMsg" role="status"></p>
+<div class="row" style="margin-top:14px"><button class="pri w" id="obSave">Start my plan</button><button id="obLater">Later</button></div></div>
+</div></div>
+
+</body>
+</html>
