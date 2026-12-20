@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.*
+*.log
+.firebase/
+# personal backups never go to GitHub
+fit-me-up-backup-*.json
+public/ort/
+
+# personal meal photos for the test set
+inbox/
+
+# requirement documents contain personal details, keep local
+docs/
+PLAN.md
+
+# model weights are under their own licence: not stored in this repo
+public/models/
